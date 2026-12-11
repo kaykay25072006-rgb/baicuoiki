@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khang Fashion - Cửa hàng thời trang</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8f8f8;
+    color: #333;
+}
+
+header {
+    background: #222;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    color: #f4c542;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #f4c542;
+}
+
+.banner {
+    background: #ded6ca;
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.banner h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.banner p {
+    margin-bottom: 20px;
+}
+
+.banner button {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    cursor: pointer;
+}
+
+.container {
+    width: 85%;
+    margin: 40px auto;
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.search input, .search select {
+    padding: 12px;
+    border: 1px solid #ccc;
+    flex: 1;
+    min-width: 150px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 20px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.product img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+}
+
+.product h3 {
+    margin: 12px 5px;
+}
+
+.price {
+    color: #e53935;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.product button, .checkout button {
+    background: #222;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.product button:hover, .checkout button:hover {
+    background: #e5a900;
+}
+
+.cart {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-top: 30px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cart-item button {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.total {
+    text-align: right;
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.checkout {
+    background: white;
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.checkout input, .checkout textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+@media(max-width: 900px) {
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>KHANG FASHION</h1>
+    <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#products">Sản phẩm</a>
+        <a href="#cart">Giỏ hàng</a>
+        <a href="#contact">Liên hệ</a>
+    </nav>
+</header>
+
+<section class="banner" id="home">
+    <h2>CHÀO MỪNG ĐẾN VỚI KHANG FASHION</h2>
+    <p>Thời trang hiện đại - Phong cách của bạn</p>
+    <button onclick="location.href='#products'">
+        MUA SẮM NGAY
+    </button>
+</section>
+
+<div class="container" id="products">
+    <h2>DANH SÁCH SẢN PHẨM</h2>
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Tìm kiếm sản phẩm..."
+        oninput="displayProducts()">
+
+        <select id="category" onchange="displayProducts()">
+            <option value="all">Tất cả sản phẩm</option>
+            <option value="Áo">Áo</option>
+            <option value="Quần">Quần</option>
+            <option value="Giày">Giày</option>
+            <option value="Phụ kiện">Phụ kiện</option>
+        </select>
+    </div>
+
+    <div class="products" id="productList"></div>
+</div>
+
+<div class="container" id="cart">
+    <h2>GIỎ HÀNG CỦA BẠN</h2>
+
+    <div class="cart">
+        <div id="cartList">
+            Chưa có sản phẩm trong giỏ hàng.
+        </div>
+
+        <div class="total">
+            Tổng tiền: <span id="total">0đ</span>
+        </div>
+    </div>
+
+    <div class="checkout" id="contact">
+        <h2>THÔNG TIN ĐẶT HÀNG</h2>
+
+        <form onsubmit="checkout(event)">
+            <input type="text" id="customer"
+            placeholder="Họ và tên" required>
+
+            <input type="tel" id="phone"
+            placeholder="Số điện thoại" required>
+
+            <textarea id="address"
+            placeholder="Địa chỉ giao hàng" required></textarea>
+
+            <button type="submit">XÁC NHẬN ĐẶT HÀNG</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <h3>KHANG FASHION</h3>
+    <p>Website bán hàng trực tuyến</p>
+    <p>Sinh viên thực hiện: Nguyễn Việt Khang</p>
+    <p>MSSV: 241A010020</p>
+    <p>© 2026 Khang Fashion. All rights reserved.</p>
+</footer>
+
+<script>
+
+const products = [
+    {
+        id: 1,
+        name: "Áo thun nam",
+        price: 150000,
+        category: "Áo",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"
+    },
+    {
+        id: 2,
+        name: "Áo sơ mi",
+        price: 220000,
+        category: "Áo",
+        image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500"
+    },
+    {
+        id: 3,
+        name: "Quần jean",
+        price: 350000,
+        category: "Quần",
+        image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"
+    },
+    {
+        id: 4,
+        name: "Quần kaki",
+        price: 280000,
+        category: "Quần",
+        image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500"
+    },
+    {
+        id: 5,
+        name: "Giày thể thao",
+        price: 550000,
+        category: "Giày",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+    },
+    {
+        id: 6,
+        name: "Giày sneaker",
+        price: 650000,
+        category: "Giày",
+        image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500"
+    },
+    {
+        id: 7,
+        name: "Balo thời trang",
+        price: 300000,
+        category: "Phụ kiện",
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+    },
+    {
+        id: 8,
+        name: "Đồng hồ nam",
+        price: 450000,
+        category: "Phụ kiện",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+    }
+];
+
+let cart = [];
+
+function formatMoney(number) {
+    return number.toLocaleString("vi-VN") + "đ";
+}
+
+// Hiển thị sản phẩm
+function displayProducts() {
+    let keyword = document.getElementById("searchInput").value.toLowerCase();
+    let category = document.getElementById("category").value;
+
+    let list = products.filter(p =>
+        p.name.toLowerCase().includes(keyword) &&
+        (category === "all" || p.category === category)
+    );
+
+    let html = "";
+
+    list.forEach(p => {
+        html += `
+            <div class="product">
+                <img src="${p.image}" alt="${p.name}">
+                <h3>${p.name}</h3>
+                <p class="price">${formatMoney(p.price)}</p>
+                <button onclick="addToCart(${p.id})">
+                    Thêm vào giỏ
+                </button>
+            </div>
+        `;
+    });
+
+    document.getElementById("productList").innerHTML =
+        html || "<p>Không tìm thấy sản phẩm.</p>";
+}
+
+// Thêm vào giỏ hàng
+function addToCart(id) {
+    let item = cart.find(p => p.id === id);
+
+    if (item) {
+        item.quantity++;
+    } else {
+        let product = products.find(p => p.id === id);
+
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    displayCart();
+    alert("Đã thêm sản phẩm vào giỏ hàng!");
+}
+
+// Hiển thị giỏ hàng
+function displayCart() {
+    let html = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+        document.getElementById("cartList").innerHTML =
+            "Chưa có sản phẩm trong giỏ hàng.";
+        document.getElementById("total").innerText = "0đ";
+        return;
+    }
+
+    cart.forEach((p, index) => {
+        let money = p.price * p.quantity;
+        total += money;
+
+        html += `
+            <div class="cart-item">
+                <span>${p.name}</span>
+                <span>${formatMoney(p.price)}</span>
+                <span>
+                    <button onclick="changeQuantity(${index}, -1)">-</button>
+                    ${p.quantity}
+                    <button onclick="changeQuantity(${index}, 1)">+</button>
+                </span>
+                <span>${formatMoney(money)}</span>
+                <button onclick="removeItem(${index})">Xóa</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("cartList").innerHTML = html;
+    document.getElementById("total").innerText = formatMoney(total);
+}
+
+// Thay đổi số lượng
+function changeQuantity(index, amount) {
+    cart[index].quantity += amount;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    displayCart();
+}
+
+// Xóa sản phẩm
+function removeItem(index) {
+    cart.splice(index, 1);
+    displayCart();
+}
+
+// Đặt hàng
+function checkout(event) {
+    event.preventDefault();
+
+    if (cart.length === 0) {
+        alert("Giỏ hàng đang trống!");
+        return;
+    }
+
+    let name = document.getElementById("customer").value;
+    let phone = document.getElementById("phone").value;
+    let address = document.getElementById("address").value;
+
+    let total = cart.reduce((sum, p) =>
+        sum + p.price * p.quantity, 0);
+
+    alert(
+        "ĐẶT HÀNG THÀNH CÔNG!\n\n" +
+        "Khách hàng: " + name +
+        "\nSố điện thoại: " + phone +
+        "\nĐịa chỉ: " + address +
+        "\nTổng tiền: " + formatMoney(total)
+    );
+
+    cart = [];
+    displayCart();
+    event.target.reset();
+}
+
+// Khởi chạy website
+displayProducts();
+displayCart();
+
+</script>
+
+</body>
+</html>
